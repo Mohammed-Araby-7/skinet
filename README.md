@@ -1,49 +1,112 @@
-Skinet
-A full-stack e-commerce application built with ASP.NET Core Web API, Angular, Entity Framework Core, SQL Server, and Redis.
+# Skinet | Full-Stack E-Commerce Platform
 
-The application includes product browsing, shopping-cart management, user authentication, order processing, and Stripe payment integration.
-Live Demo
-Open the deployed Skinet application
-Tech Stack
-- Backend: ASP.NET Core Web API (.NET 8)
-- Frontend: Angular
-- Database: SQL Server
-- ORM: Entity Framework Core
-- Caching and cart storage: Redis
-- Real-time communication: SignalR
-- Payments: Stripe
-- Deployment: Microsoft Azure
-Prerequisites
-Install the following before running the project:
-1. .NET 8 SDK
-2. Node.js (LTS) and npm
-3. SQL Server
-4. Redis
-5. Git
-6. Stripe CLI (only if you want to test Stripe webhooks)
-Clone the Repository
+Skinet is a full-stack e-commerce web application designed to provide a complete online shopping experience. Users can browse products, explore different categories and brands, manage their shopping carts, place orders, and complete payments securely.
+
+The platform is built using **ASP.NET Core Web API** and **Angular**, following a structured architecture that separates application responsibilities and makes the system easier to maintain and extend.
+
+## Key Features
+
+### Customer Features
+- **Product Catalog:** Browse products and filter them by brand, type, and other criteria.
+- **Product Details:** View product information, descriptions, and prices.
+- **Shopping Cart:** Add, remove, and update products in the shopping cart.
+- **User Authentication:** Register, log in, and manage authenticated sessions.
+- **Checkout:** Select delivery information and proceed with the checkout process.
+- **Online Payments:** Process payments through Stripe integration.
+- **Order Management:** Place orders and track their payment and order status.
+
+### Administration Features
+- **Product Management:** Manage products and their information.
+- **Order Management:** View and manage customer orders.
+- **Role-Based Authorization:** Restrict administrative functionality to authorized users.
+
+### Technical Features
+- RESTful API development using ASP.NET Core.
+- Entity Framework Core for database access and management.
+- Repository and Specification patterns for organized data access.
+- Redis for caching and shopping cart storage.
+- SignalR for real-time communication.
+- Stripe integration for payment processing.
+- JWT-based authentication and role-based authorization.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Backend | ASP.NET Core Web API (.NET 8) |
+| Frontend | Angular |
+| Database | SQL Server |
+| ORM | Entity Framework Core |
+| Caching | Redis |
+| Real-Time Communication | SignalR |
+| Authentication | ASP.NET Core Identity, JWT |
+| Payment Gateway | Stripe |
+| Version Control | Git & GitHub |
+
+## Getting Started
+
+Follow these instructions to download and run the project on your local machine.
+
+### 1. Prerequisites
+
+Make sure you have installed:
+
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [Node.js (LTS)](https://nodejs.org/)
+- [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
+- [Redis](https://redis.io/docs/latest/operate/oss_and_stack/install/install-redis/)
+- [Git](https://git-scm.com/)
+- [Stripe CLI](https://docs.stripe.com/stripe-cli) (optional, required for local webhook testing)
+
+### 2. Clone the Repository
+
+Open your terminal and run:
+
+```bash
 git clone https://github.com/Mohammed-Araby-7/skinet.git
+
 cd skinet
-Backend Setup
-1. Configure the database
-Configure the SQL Server connection string in the API configuration.
+```
+
+### 3. Configure the Database
+
+Make sure SQL Server is running.
+
+Configure the database connection string in your local API configuration.
 
 Example:
+
+```json
 {
   "ConnectionStrings": {
-    "MyConn": "Server=.;Database=SkinetDB;Trusted_Connection=True;TrustServerCertificate=True"
+    "MyConn": "Server=.;Database=SkinetDB;Integrated Security=True;TrustServerCertificate=True"
   }
 }
-Use the connection-string key expected by the project configuration. Keep machine-specific credentials and production secrets out of source control.
-2. Configure Redis
-The application uses Redis for caching and shopping-cart data.
+```
 
-Make sure Redis is running and configure the Redis connection string in the API settings. For a local Redis instance, the address is commonly:
+The connection string must match the configuration key expected by the application.
+
+### 4. Configure Redis
+
+Skinet uses Redis for caching and shopping cart management.
+
+Make sure Redis is running and configure its connection string in the API settings.
+
+For a local Redis instance, the connection string is typically:
+
+```text
 localhost:6379
-3. Configure Stripe (optional)
-Most application features can be explored without completing a Stripe payment. To test payments, create a Stripe account and add your test keys to your local configuration.
+```
 
-Example configuration:
+### 5. Configure Stripe (Optional)
+
+To test online payments, you need a Stripe account.
+
+Create a Stripe account and obtain your test API keys from the Stripe Dashboard.
+
+Add the following configuration to your local API settings:
+
+```json
 {
   "StripeSettings": {
     "PublishableKey": "pk_test_REPLACE_ME",
@@ -51,55 +114,166 @@ Example configuration:
     "WhSecret": "whsec_REPLACE_ME"
   }
 }
-Do not commit real Stripe keys or webhook secrets. Use user secrets or an ignored local settings file.
-4. Restore and run the API
-From the solution directory:
+```
+
+Replace the placeholder values with your actual Stripe test credentials.
+
+**Important:** Never commit your Stripe secret key or webhook signing secret to GitHub.
+
+### 6. Restore Backend Dependencies
+
+From the project root directory, run:
+
+```bash
 dotnet restore
-Then run the API:
+```
+
+This command restores all required NuGet packages.
+
+### 7. Run Database Migrations
+
+Make sure your database is available, then apply the existing Entity Framework Core migrations using the project's configured migrations and startup projects.
+
+This creates or updates the required database schema.
+
+### 8. Start the Backend API
+
+Navigate to the API directory:
+
+```bash
 cd API
+```
+
+Run the application:
+
+```bash
 dotnet run
-The API is configured to run locally at:
+```
+
+The backend API will be available at:
+
+```text
 https://localhost:5001
-http://localhost:5000
-Apply any pending Entity Framework Core migrations using the project's configured DbContext and migrations project before running against a new database.
-Frontend Setup
-Open another terminal from the repository root:
+```
+
+### 9. Install Frontend Dependencies
+
+Open a new terminal from the project root directory:
+
+```bash
 cd client
+```
+
+Install the required npm packages:
+
+```bash
 npm install
-Start the Angular development server:
-ng serve
-The Angular application is available at:
-https://localhost:4200
-If the local frontend configuration requires an HTTPS certificate, generate and trust a local certificate with mkcert:
-# Install the local certificate authority (once per machine)
+```
+
+### 10. Configure HTTPS for Angular (If Required)
+
+The Angular development environment may require a locally trusted SSL certificate.
+
+Install [mkcert](https://github.com/FiloSottile/mkcert), then run:
+
+```bash
 mkcert -install
+```
 
-# From the client directory
+From the client directory, create the SSL folder and generate the certificate:
+
+```bash
 mkdir ssl
+
 cd ssl
+
 mkcert localhost
-Make sure the generated certificate filenames match the paths configured by the Angular development server.
-Stripe Webhook Setup
-To receive Stripe events locally, install the Stripe CLI and authenticate:
+```
+
+Make sure the generated certificate filenames match the paths configured in the Angular development configuration.
+
+### 11. Start the Angular Application
+
+Navigate to the client directory and run:
+
+```bash
+ng serve
+```
+
+The frontend will be available at:
+
+```text
+https://localhost:4200
+```
+
+## Stripe Webhook Configuration
+
+To test Stripe payment events locally, you need to configure the Stripe CLI.
+
+Authenticate your Stripe account:
+
+```bash
 stripe login
-Forward successful payment events to the local API:
+```
+
+Start listening for Stripe payment events and forward them to the local API:
+
+```bash
 stripe listen --forward-to https://localhost:5001/api/payments/webhook -e payment_intent.succeeded
-The Stripe CLI prints a webhook signing secret beginning with whsec_. Add that value to the local StripeSettings:WhSecret configuration.
+```
 
-Keep the API running while the Stripe listener is active.
-Run the Full Application
-Run the backend and frontend in separate terminals.
+The Stripe CLI will generate a webhook signing secret beginning with `whsec_`.
 
-Terminal 1 — API
+Copy this value into your local API configuration under:
+
+```json
+"WhSecret": "whsec_YOUR_WEBHOOK_SECRET"
+```
+
+Keep the Stripe CLI listener running while testing payments.
+
+## Running the Complete Application
+
+You need two separate terminal windows.
+
+**Terminal 1: Backend API**
+
+```bash
 cd API
 dotnet run
-Terminal 2 — Angular client
+```
+
+**Terminal 2: Angular Frontend**
+
+```bash
 cd client
 ng serve
-Then open:
+```
 
-https://localhost:4200
-Important Notes
-- SQL Server and Redis must be running before starting the API.
-- Local configuration files containing passwords, connection strings, API keys, or webhook secrets must not be committed.
-- The exact Angular version and local database/Redis startup commands depend on the versions and services configured in your local environment.
+Once both applications are running, open your browser:
+
+**https://localhost:4200**
+
+Make sure SQL Server and Redis are running before starting the backend.
+
+## Project Architecture
+
+The application follows a layered approach to separate responsibilities:
+
+- **API:** Handles HTTP requests, controllers, authentication, and application configuration.
+- **Core:** Contains domain entities, interfaces, and business-related abstractions.
+- **Infrastructure:** Handles database operations, repositories, external services, and data persistence.
+- **Client:** Contains the Angular frontend, user interface, and communication with the backend API.
+
+This separation improves maintainability, testability, and scalability.
+
+## Author
+
+**Mohamed Araby**
+
+- GitHub: [Mohammed-Araby-7](https://github.com/Mohammed-Araby-7)
+- LinkedIn: [Mohamed Araby](https://www.linkedin.com/in/mohamed-araby7/)
+
+---
+
+*Skinet is a learning and development project demonstrating full-stack web development, modern backend architecture, database management, authentication, real-time communication, and payment integration.*
